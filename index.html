@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bosch PF Withdrawal Application</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container role-container">
+        <!-- Role Switcher Floating -->
+        <div class="role-switcher">
+            <button type="button" class="role-btn active" data-role="applicant">Applicant</button>
+            <button type="button" class="role-btn" data-role="office">Office</button>
+        </div>
+
+        <!-- Office Search Section (Hidden by default) -->
+        <div id="office-search-section" class="hidden"
+            style="max-width: 210mm; margin: 0 auto 20px auto; text-align: right;">
+            <div
+                style="display: inline-flex; gap: 10px; align-items: center; background: #fff; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <label style="font-size: 14px; font-weight: bold;">Office Search (PF No):</label>
+                <input type="text" id="status-pf-no" placeholder="Enter PF No."
+                    style="padding: 5px; border: 1px solid #999; width: 150px;">
+                <button onclick="checkApplicationStatus()"
+                    style="padding: 5px 15px; background: #1e3a8a; color: white; border: none; cursor: pointer; border-radius: 4px;">Search</button>
+            </div>
+        </div>
+
+        <form id="app-form">
+            <div class="form-grid">
+                <!-- Header -->
+                <div class="row">
+                    <div class="col text-center" style="border-bottom: none;">
+                        <h1>BOSCH EMPLOYEES' (BANGALORE) PROVIDENT FUND TRUST</h1>
+                        <h2>APPLICATION FOR NON-REFUNDABLE WITHDRAWAL</h2>
+                    </div>
+                </div>
+
+                <!-- Personal Details Rows -->
+                <div class="row">
+                    <div class="col">
+                        <label class="col-label">Name of the Member (in Block Letters)</label>
+                        <input type="text" id="name" name="name"
+                            oninput="this.value = this.value.toUpperCase().replace(/[0-9]/g, '')">
+                    </div>
+                    <div class="col">
+                        <label class="col-label">Date of Joining</label>
+                        <input type="date" id="date_joining" name="date_joining">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <label class="col-label">Emp. No. & Dept.</label>
+                        <input type="text" id="dept" name="dept">
+                    </div>
+                    <div class="col">
+                        <label class="col-label">No. of years of service</label>
+                        <input type="number" id="service_years" name="service_years">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <label class="col-label">P.F. No.</label>
+                        <input type="text" id="pf_no" name="pf_no">
+                    </div>
+                    <div class="col">
+                        <label class="col-label">Basic Wages / Salary</label>
+                        <div style="display: flex; align-items: center;">
+                            <span>Rs. </span>
+                            <input type="number" id="wages" name="wages">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <label class="col-label">Amount Required</label>
+                        <div style="display: flex; align-items: center;">
+                            <span>Rs. </span>
+                            <input type="number" id="amount_required" name="amount_required">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <label class="col-label">Mobile No.</label>
+                        <input type="number" id="mobile" name="mobile">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col" style="flex: 2;">
+                        <label class="col-label">Details of previous withdrawal</label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="prev_withdrawal_1" name="prev_withdrawal_1" placeholder="1.">
+                    </div>
+                    <div class="col">
+                        <input type="text" id="prev_withdrawal_2" name="prev_withdrawal_2" placeholder="2.">
+                    </div>
+                    <div class="col">
+                        <input type="text" id="prev_withdrawal_3" name="prev_withdrawal_3" placeholder="3.">
+                    </div>
+                </div>
+
+                <!-- Purpose Selector (Radio Buttons for Paper Look) -->
+                <div class="row" style="background: #f9f9f9; border-bottom: 1px solid #000;">
+                    <div class="col" style="flex: 1;">
+                        <label class="col-label">Purpose of Withdrawal <span style="color:red">*</span></label>
+                    </div>
+                    <div class="col" style="flex: 3; display: flex; gap: 20px; align-items: center;">
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="withdrawal_purpose" value="education" required>
+                            Education (Post Matriculation)
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="withdrawal_purpose" value="marriage">
+                            Marriage
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="withdrawal_purpose" value="illness">
+                            Illness of Family Members
+                        </label>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Education Section -->
+                <div id="section-education" class="hidden-section" style="display:none; border-top: 1px solid #000;">
+                    <div class="section-header">Education of Children - Post Matriculation</div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Name of the Student</label>
+                            <input type="text" id="edu_student_name" name="edu_student_name"
+                                oninput="this.value = this.value.replace(/[0-9]/g, '')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Relationship</label>
+                            <input type="text" id="edu_relationship" name="edu_relationship"
+                                oninput="this.value = this.value.replace(/[0-9]/g, '')">
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Name of the Course</label>
+                            <input type="text" id="edu_course" name="edu_course">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Certificate of Educational Institution enclosed (with estimated fee
+                                structure & bonafide certificate)</label>
+                            <div style="margin-top: 5px;">
+                                <input type="file" id="edu_input" name="edu_cert_file[]" multiple style="display:none"
+                                    onchange="handleFileSelect(this, 'edu-files-container')">
+                                <button type="button" onclick="document.getElementById('edu_input').click()"
+                                    style="padding: 2px 5px; font-size: 12px; border: 1px solid #000; background: #eee;">+
+                                    Attach Documents</button>
+                                <div id="edu-files-container" class="file-list-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marriage Section -->
+                <div id="section-marriage" class="hidden-section" style="display:none; border-top: 1px solid #000;">
+                    <div class="section-header">Marriage of Self / Children / Dep. Sister / Dep. Brother</div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Name of the Bride / Bridegroom</label>
+                            <input type="text" id="mar_name" name="mar_name"
+                                oninput="this.value = this.value.replace(/[0-9]/g, '')">
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Relationship</label>
+                            <input type="text" id="mar_rel" name="mar_rel"
+                                oninput="this.value = this.value.replace(/[0-9]/g, '')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Date of Marriage</label>
+                            <input type="date" id="mar_date" name="mar_date">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Invitation Card and Marriage Hall / Choultry Receipt
+                                enclosed</label>
+                            <div style="margin-top: 5px;">
+                                <input type="file" id="mar_input" name="mar_cert_file[]" multiple style="display:none"
+                                    onchange="handleFileSelect(this, 'mar-files-container')">
+                                <button type="button" onclick="document.getElementById('mar_input').click()"
+                                    style="padding: 2px 5px; font-size: 12px; border: 1px solid #000; background: #eee;">+
+                                    Attach Documents</button>
+                                <div id="mar-files-container" class="file-list-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Illness Section -->
+                <div id="section-illness" class="hidden-section" style="display:none; border-top: 1px solid #000;">
+                    <div class="section-header">Illness of Family Members</div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Name of the Patient</label>
+                            <input type="text" id="ill_patient" name="ill_patient"
+                                oninput="this.value = this.value.replace(/[0-9]/g, '')">
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Relationship with the Member</label>
+                            <input type="text" id="ill_rel" name="ill_rel"
+                                oninput="this.value = this.value.replace(/[0-9]/g, '')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">ESI Covered</label>
+                            <div>
+                                <label><input type="radio" name="ill_esi" value="yes"> YES</label>
+                                <label><input type="radio" name="ill_esi" value="no" style="margin-left: 10px;">
+                                    NO</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Medical Certificate enclosed of Hospital / Nursing Home admission /
+                                discharge certificate</label>
+                            <div style="margin-top: 5px;">
+                                <input type="file" id="ill_input" name="ill_cert_file[]" multiple style="display:none"
+                                    onchange="handleFileSelect(this, 'ill-files-container')">
+                                <button type="button" onclick="document.getElementById('ill_input').click()"
+                                    style="padding: 2px 5px; font-size: 12px; border: 1px solid #000; background: #eee;">+
+                                    Attach Documents</button>
+                                <div id="ill-files-container" class="file-list-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Note Box -->
+                <div class="row">
+                    <div class="col" style="border-bottom: none;">
+                        <p style="font-size: 12px; font-style: italic;">Note: Purpose for which withdrawal is required
+                            to be marked by putting <strong>Tick Mark</strong> in the relevant section.</p>
+                    </div>
+                </div>
+
+                <!-- Applicant Signature Section -->
+                <div id="signature-section" class="row" style="display:none; border-top: 1px solid #000;">
+                    <div class="col" style="flex: 1;">
+                        <label class="col-label">Date</label>
+                        <input type="date" id="sig-member-date">
+                    </div>
+                    <div class="col" style="flex: 4;"> <!-- Maximized signature area -->
+                        <label class="col-label">Signature of Member <span style="color:red">*</span></label>
+
+                        <!-- Signature Logic Container -->
+                        <div class="signature-input-group" id="sig-group-member">
+                            <div class="sig-tabs" style="margin-bottom: 5px;">
+                                <button type="button" class="sig-tab active" onclick="switchSigMode('member', 'draw')"
+                                    style="font-size: 10px; padding: 2px 5px;">Draw</button>
+                                <button type="button" class="sig-tab" onclick="switchSigMode('member', 'upload')"
+                                    style="font-size: 10px; padding: 2px 5px;">Upload</button>
+                            </div>
+
+                            <!-- Draw Mode -->
+                            <div class="sig-mode-container active" id="sig-mode-member-draw">
+                                <canvas id="sig-member" class="signature-pad" height="250"
+                                    style="height: 250px; width: 100%;"></canvas>
+                                <button type="button" class="clear-btn" id="clear-member"
+                                    style="font-size: 10px;">Clear</button>
+                            </div>
+
+                            <!-- Upload Mode -->
+                            <div class="sig-mode-container" id="sig-mode-member-upload">
+                                <input type="file" id="sig-member-upload" accept="image/*" class="hidden-file-input"
+                                    onchange="handleSignatureUpload(this, 'sig-member-preview', 'clear-member-upload-btn')"
+                                    style="display: none;">
+
+                                <div id="sig-member-preview" class="signature-preview-box"
+                                    onclick="document.getElementById('sig-member-upload').click()"
+                                    style="border: 1px dashed #999; height: 250px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                                    <span style="font-size: 10px;">Click to Upload</span>
+                                </div>
+                                <button type="button" id="clear-member-upload-btn" class="clear-btn hidden"
+                                    onclick="clearSignature('sig-member-upload', 'sig-member-preview', 'clear-member-upload-btn')"
+                                    style="font-size: 10px;">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOR OFFICE USE ONLY -->
+                <div id="office-use-container" class="disabled-section"
+                    style="border-top: 2px solid #000; margin-top: 0;">
+                    <div class="section-header" style="background: #000; color: #fff;">FOR OFFICE USE ONLY</div>
+
+                    <!-- Accepted/Rejected ignored in paper typically, but let's keep the signatures -->
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Date</label>
+                            <input type="date" id="office-date">
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Signature of Bosch Doctor</label>
+                            <canvas id="sig-doctor" class="signature-pad" height="120"></canvas>
+                            <button type="button" class="clear-btn" id="clear-doctor"
+                                style="font-size: 10px;">Clear</button>
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Signature of Employer (Mng. Trustee)</label>
+                            <canvas id="sig-employer" class="signature-pad" height="120"></canvas>
+                            <button type="button" class="clear-btn" id="clear-employer"
+                                style="font-size: 10px;">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <section class="form-section">
+                        <table class="data-table">
+                            <tr>
+                                <td></td>
+                                <th>Employee Share in Rs.</th>
+                            </tr>
+                            <tr>
+                                <!-- Office Table -->
+                                <div class="row">
+                                    <div class="col" style="flex: 2;">
+                                        <label class="col-label">Details</label>
+                                        <div style="padding: 5px;">Member's Own Contribution</div>
+                                        <div style="padding: 5px; border-top: 1px solid #000;">Company's Contribution
+                                        </div>
+                                        <div style="padding: 5px; border-top: 1px solid #000; font-weight: bold;">Amount
+                                            Eligible</div>
+                                    </div>
+                                    <div class="col">
+                                        <label class="col-label">Total Balance (Rs.)</label>
+                                        <input type="number" id="balance_own" name="balance_own" placeholder="Rs.">
+                                        <div style="border-top: 1px solid #000;"><input type="number" id="balance_comp"
+                                                name="balance_comp" placeholder="Rs."></div>
+                                        <div style="border-top: 1px solid #000;"><input type="number" id="eligible_amt"
+                                                name="eligible_amt" placeholder="Rs." readonly></div>
+                                    </div>
+                                    <div class="col">
+                                        <label class="col-label">Maximum Withdrawal Admissible (Rs.)</label>
+                                        <div style="padding: 5px;">
+                                            <input type="number" id="max_withdraw_own" name="max_withdraw_own"
+                                                placeholder="Rs.">
+                                        </div>
+                                        <div style="border-top: 1px solid #000; padding: 5px;">
+                                            <input type="number" id="max_withdraw_comp" name="max_withdraw_comp"
+                                                placeholder="Rs.">
+                                        </div>
+                                    </div>
+                                </div>
+                            </tr>
+                        </table>
+                    </section>
+
+                    <!-- PAGE 2 CONTENT -->
+                    <div class="page-break-line"></div>
+
+                    <!-- Sanction Section -->
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Sanction by the Loan Committee</label>
+                            <p style="font-size: 12px; margin: 5px 0;">We are satisfied about the particulars to the
+                                best of our knowledge and on the basis of scrutiny of data furnished... happy to
+                                sanction / regret to reject the same.</p>
+
+                            <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+                                <label>Amount Sanctioned Rs.</label>
+                                <input type="number" id="amount_sanctioned" name="amount_sanctioned"
+                                    style="width: 100px;">
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center; margin-top: 5px;">
+                                <label>(Rupees</label>
+                                <input type="text" id="amount_sanctioned_words" name="amount_sanctioned_words" readonly
+                                    style="flex: 1; background: #f0f0f0;">
+                                <label>only)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Date</label>
+                            <input type="date" id="sanction-date">
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Signature of Trustee (1)</label>
+                            <canvas id="sig-trustee1" class="signature-pad" height="120"></canvas>
+                            <button type="button" class="clear-btn" id="clear-trustee1"
+                                style="font-size: 10px;">Clear</button>
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Signature of Trustee (2)</label>
+                            <canvas id="sig-trustee2" class="signature-pad" height="120"></canvas>
+                            <button type="button" class="clear-btn" id="clear-trustee2"
+                                style="font-size: 10px;">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Details -->
+                    <div class="row">
+                        <div class="col" style="flex: 2;">
+                            <label class="col-label">Payment Details</label>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                                <span>Paid Rs.</span>
+                                <input type="number" id="pay-amount" style="width: 100px;">
+                                <span>by NEFT / Cheque No.</span>
+                                <input type="text" id="pay-mode-no" style="width: 100px;">
+                                <span>Dated:</span>
+                                <input type="date" id="pay-mode-date">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col">
+                            <label class="col-label">Date</label>
+                            <input type="date" id="pay-sig-date">
+                        </div>
+                        <div class="col">
+                            <label class="col-label">Signature of FIN2</label>
+                            <div style="display: flex; flex-direction: column;">
+                                <canvas id="sig-fin2" class="signature-pad" height="120"></canvas>
+                                <button type="button" class="clear-btn" id="clear-fin2"
+                                    style="font-size: 10px;">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End of Office Use Container -->
+
+                <!-- Receipt Section -->
+                <div class="row" style="margin-top: 20px; border-top: 1px solid #000;">
+                    <div class="col text-center" style="border-bottom: none;">
+                        <h3>R E C E I P T</h3>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col" style="border-bottom: none;">
+                        <p style="line-height: 2;">
+                            Received from the Bosch Employees' (Bangalore) Provident Fund Trust a sum of Rs.
+                            <input type="number" id="receipt-amount" class="office-only-input"
+                                style="width: 100px; border-bottom: 1px dotted #000;">
+                            by NEFT / Cheque No.
+                            <input type="text" id="receipt-mode-no" class="office-only-input"
+                                style="width: 100px; border-bottom: 1px dotted #000;">
+                            Dated
+                            <input type="date" id="receipt-mode-date" class="office-only-input"
+                                style="border-bottom: 1px dotted #000;">
+                            being the withdrawal from my P.F. Account for the said purpose.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col" style="flex: 1;">
+                        <label class="col-label">Date</label>
+                        <input type="date" id="sig-receipt-date">
+                    </div>
+                    <div class="col" style="flex: 4;"> <!-- Maximized signature area -->
+                        <label class="col-label">Signature of the Member <span style="color:red">*</span></label>
+                        <!-- Signature Logic -->
+                        <div class="signature-input-group" id="sig-group-receipt">
+                            <div class="sig-tabs" style="margin-bottom: 5px;">
+                                <button type="button" class="sig-tab active" onclick="switchSigMode('receipt', 'draw')"
+                                    style="font-size: 10px; padding: 2px 5px;">Draw</button>
+                                <button type="button" class="sig-tab" onclick="switchSigMode('receipt', 'upload')"
+                                    style="font-size: 10px; padding: 2px 5px;">Upload</button>
+                            </div>
+
+                            <!-- Draw Mode -->
+                            <div class="sig-mode-container active" id="sig-mode-receipt-draw">
+                                <canvas id="sig-member-receipt" class="signature-pad" height="250"
+                                    style="height: 250px; width: 100%;"></canvas>
+                                <button type="button" class="clear-btn" id="clear-member-receipt"
+                                    style="font-size: 10px;">Clear</button>
+                            </div>
+
+                            <!-- Upload Mode -->
+                            <div class="sig-mode-container" id="sig-mode-receipt-upload">
+                                <input type="file" id="sig-receipt-upload" accept="image/*" class="hidden-file-input"
+                                    onchange="handleSignatureUpload(this, 'sig-receipt-preview', 'clear-receipt-upload-btn')"
+                                    style="display: none;">
+
+                                <div id="sig-receipt-preview" class="signature-preview-box"
+                                    onclick="document.getElementById('sig-receipt-upload').click()"
+                                    style="border: 1px dashed #999; height: 250px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                                    <span style="font-size: 10px;">Click to Upload</span>
+                                </div>
+                                <button type="button" id="clear-receipt-upload-btn" class="clear-btn hidden"
+                                    onclick="clearSignature('sig-receipt-upload', 'sig-receipt-preview', 'clear-receipt-upload-btn')"
+                                    style="font-size: 10px;">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Office Action Buttons -->
+                <div id="office-action-buttons" class="hidden" style="margin-top: 10px; text-align: center;">
+                    <button type="button" onclick="downloadPDF()"
+                        style="padding: 10px 20px; background: #4b5563; color: white; border: none; font-weight: bold; cursor: pointer;">Download
+                        PDF</button>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="submit-section" style="margin-top: 20px; text-align: center; padding-bottom: 20px;">
+                    <button type="button" id="submit-btn"
+                        style="padding: 10px 30px; border: 2px solid #000; background: #fff; font-weight: bold; font-family: 'Times New Roman'; text-transform: uppercase;">Submit
+                        Application</button>
+                    <div id="pending-notif" class="hidden" style="margin-top: 10px; color: red;"></div>
+                </div>
+        </form>
+    </div>
+    <!-- Password Modal -->
+    <div id="password-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>🔐 Admin Access</h3>
+            <p>Enter password to unlock Office Use section.</p>
+            <input type="password" id="admin-password" placeholder="Password">
+            <p id="password-error" class="error-msg hidden">Incorrect password!</p>
+            <div class="modal-actions">
+                <button id="cancel-password" class="modal-btn cancel">Cancel</button>
+                <button id="confirm-password" class="modal-btn confirm">Unlock</button>
+            </div>
+            <div style="margin-top: 1rem;">
+                <a href="#" id="open-change-password"
+                    style="color: var(--primary-color); font-size: 0.9rem; text-decoration: none;">Change Password?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-password-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>🔐 Change Password</h3>
+            <input type="password" id="cp-old-password" placeholder="Old Password" style="margin-bottom: 0.5rem;">
+            <input type="password" id="cp-new-password" placeholder="New Password" style="margin-bottom: 0.5rem;">
+            <input type="password" id="cp-confirm-password" placeholder="Confirm New Password">
+            <p id="cp-error" class="error-msg hidden" style="color: #ef4444; margin: 0.5rem 0;"></p>
+            <div class="modal-actions">
+                <button id="cancel-cp" class="modal-btn cancel">Cancel</button>
+                <button id="save-cp" class="modal-btn confirm">Update</button>
+            </div>
+        </div>
+    </div>
+    <!-- History Modal -->
+    <div id="history-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 600px; width: 90%;">
+            <h3>📜 Approved Applications History</h3>
+
+            <!-- Search & Filter Bar -->
+            <div class="filter-bar"
+                style="margin-bottom: 15px; padding: 10px; background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 4px;">
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <input type="text" id="history-search" placeholder="Search Name, PF No, Dept..."
+                        style="flex: 1; padding: 5px;">
+                    <button id="history-search-btn" class="modal-btn confirm" style="padding: 5px 15px;">Search</button>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 10px; display: block;">Start Date</label>
+                        <input type="date" id="history-start-date" style="font-size: 12px; padding: 2px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 10px; display: block;">End Date</label>
+                        <input type="date" id="history-end-date" style="font-size: 12px; padding: 2px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 10px; display: block;">Min Amount</label>
+                        <input type="number" id="history-min-amount" placeholder="Min"
+                            style="font-size: 12px; padding: 2px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 10px; display: block;">Max Amount</label>
+                        <input type="number" id="history-max-amount" placeholder="Max"
+                            style="font-size: 12px; padding: 2px;">
+                    </div>
+                </div>
+            </div>
+            <div id="history-list-container"
+                style="max-height: 300px; overflow-y: auto; margin: 1rem 0; border: 1px solid #e2e8f0; border-radius: 4px;">
+                <!-- History Items will be injected here -->
+            </div>
+            <div class="modal-actions">
+                <button id="close-history" class="modal-btn cancel">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="lightbox-modal" class="modal-overlay hidden" onclick="closeLightbox(event)">
+        <div class="lightbox-content">
+            <span class="close-lightbox" onclick="closeLightbox(event)">&times;</span>
+            <img id="lightbox-image" src="" alt="Full Screen View">
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <!-- Print Template Container (Hidden on Screen) -->
+
+</body>
+
+</html>

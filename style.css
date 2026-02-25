@@ -1,0 +1,255 @@
+/* Paper Form Layout */
+:root {
+    --border-color: #333;
+    /* Softer than pure black but still high contrast */
+    --border-width: 1px;
+    --paper-bg: #fff;
+    --text-color: #000;
+    --input-bg: #fdfdfd;
+    /* Very subtle off-white for inputs */
+    --font-family: 'Times New Roman', Times, serif;
+    --font-size: 16px;
+    /* Increased for better visibility */
+}
+
+body {
+    background-color: #e0e0e0;
+    font-family: var(--font-family);
+    color: var(--text-color);
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+/* The "Paper" Container */
+.container {
+    background-color: var(--paper-bg);
+    max-width: 210mm;
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid #000;
+    /* Outer border remains strict */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    /* Improved shadow */
+    padding: 10mm;
+    box-sizing: border-box;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+    text-align: center;
+    margin: 10px 0;
+    text-transform: uppercase;
+    color: #000;
+}
+
+h2 {
+    font-size: 20px;
+    text-decoration: none;
+    /* Removed underline, let grid handle it */
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Grid System */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #000;
+    /* Thicker outer border for the grid */
+}
+
+.row {
+    display: flex;
+    border-bottom: 1px solid #000;
+}
+
+.row:last-child {
+    border-bottom: none;
+}
+
+.col {
+    flex: 1;
+    padding: 12px;
+    /* Increased padding */
+    border-right: 1px solid #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Center content vertically */
+}
+
+.col:last-child {
+    border-right: none;
+}
+
+.col-label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #555;
+    /* clearly visible line */
+    background: var(--input-bg);
+    font-family: inherit;
+    font-size: 16px;
+    /* Match root font size */
+    padding: 6px 4px;
+    /* More breathing room */
+    outline: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-bottom: 2px solid #000;
+    /* Bold active state */
+    background-color: #fffde7;
+    /* Clearly active */
+}
+
+/* Section Headers within Grid */
+.section-header {
+    background-color: #e0e0e0;
+    /* Darker header background */
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 8px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid #000;
+    letter-spacing: 1px;
+}
+
+/* Role Switcher & Buttons (Keep them functional but minimalist) */
+.role-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #fff;
+    padding: 10px;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+.role-btn {
+    border: 1px solid #000;
+    background: #fff;
+    cursor: pointer;
+    padding: 5px 10px;
+    margin: 0 2px;
+}
+
+.role-btn.active {
+    background: #000;
+    color: #fff;
+}
+
+.submit-section {
+    margin-top: 20px;
+    text-align: center;
+}
+
+button#submit-btn {
+    padding: 10px 30px;
+    font-size: 16px;
+    border: 2px solid #000;
+    background: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+button#submit-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.w-50 {
+    width: 50%;
+}
+
+.w-25 {
+    width: 25%;
+}
+
+.w-75 {
+    width: 75%;
+}
+
+/* Utility Classes for JS Logic */
+.disabled-section {
+    opacity: 0.6;
+    pointer-events: none;
+    background-color: #f9f9f9;
+}
+
+/* Hidden elements */
+.hidden {
+    display: none !important;
+}
+
+/* Signature Tabs */
+.sig-tabs {
+    display: flex;
+    gap: 5px;
+}
+
+.sig-tab {
+    padding: 2px 8px;
+    border: 1px solid #000;
+    cursor: pointer;
+    background: #fff;
+    font-size: 11px;
+}
+
+.sig-tab.active {
+    background: #000;
+    color: #fff;
+}
+
+.sig-mode-container {
+    display: none;
+}
+
+.sig-mode-container.active {
+    display: block;
+}
+
+/* Office Only Inputs */
+.office-only-input {
+    background-color: #f0f0f0;
+}
+
+/* Signature Canvas */
+canvas {
+    border: 1px dashed #999;
+    background: #fafafa;
+    cursor: crosshair;
+    width: 100%;
+}
